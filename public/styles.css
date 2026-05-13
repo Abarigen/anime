@@ -196,20 +196,20 @@ h3 {
 .hero-card-left {
   left: 0;
   top: 26px;
-  transform: rotate(-10deg);
+  transform: none;
 }
 
 .hero-card-center {
   left: 14%;
   top: 176px;
   z-index: 2;
-  transform: rotate(4deg);
+  transform: none;
 }
 
 .hero-card-right {
   right: 0;
   top: 76px;
-  transform: rotate(12deg);
+  transform: none;
 }
 
 .section {

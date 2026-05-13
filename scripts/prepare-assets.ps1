@@ -5,9 +5,10 @@ New-Item -ItemType Directory -Force -Path $destination | Out-Null
 
 Add-Type -AssemblyName System.Drawing
 
-function Save-WebJpeg($sourcePath, $destinationPath) {
+function Save-WebJpeg($sourcePath, $destinationPath, $rotateType = "RotateNoneFlipNone") {
   $image = [System.Drawing.Image]::FromFile($sourcePath)
   try {
+    $image.RotateFlip([System.Drawing.RotateFlipType]::$rotateType)
     $maxSide = 1500.0
     $scale = [Math]::Min(1.0, $maxSide / [double]([Math]::Max($image.Width, $image.Height)))
     $width = [Math]::Max(1, [int][Math]::Round($image.Width * $scale))
@@ -37,10 +38,10 @@ function Save-WebJpeg($sourcePath, $destinationPath) {
   }
 }
 
-Save-WebJpeg (Join-Path $source "IMG_3216.JPG") (Join-Path $destination "gojo-front.jpg")
+Save-WebJpeg (Join-Path $source "IMG_3216.JPG") (Join-Path $destination "gojo-front.jpg") "Rotate90FlipNone"
 Save-WebJpeg (Join-Path $source "IMG_3215.PNG") (Join-Path $destination "gojo-back.jpg")
-Save-WebJpeg (Join-Path $source "IMG_3209.JPG") (Join-Path $destination "naruto-front.jpg")
-Save-WebJpeg (Join-Path $source "IMG_3210.JPG") (Join-Path $destination "naruto-back.jpg")
+Save-WebJpeg (Join-Path $source "IMG_3209.JPG") (Join-Path $destination "naruto-front.jpg") "Rotate90FlipNone"
+Save-WebJpeg (Join-Path $source "IMG_3210.JPG") (Join-Path $destination "naruto-back.jpg") "Rotate90FlipNone"
 Save-WebJpeg (Join-Path $source "IMG_3211.PNG") (Join-Path $destination "luffy-front.jpg")
 Save-WebJpeg (Join-Path $source "IMG_3212.PNG") (Join-Path $destination "luffy-back.jpg")
 
