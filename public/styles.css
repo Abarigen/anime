@@ -187,10 +187,11 @@ h3 {
   position: absolute;
   width: min(48vw, 450px);
   aspect-ratio: 1.58;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 14px;
   border: 1px solid rgba(17, 19, 24, 0.12);
   box-shadow: 0 30px 70px rgba(17, 19, 24, 0.18);
+  background: #eef1f6;
 }
 
 .hero-card-left {
@@ -257,7 +258,7 @@ h3 {
 .product-images img {
   width: 100%;
   aspect-ratio: 1.58;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 6px;
   background: var(--white);
 }
